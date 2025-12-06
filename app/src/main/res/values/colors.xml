@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 背景色选项 -->
+    <color name="bg_white">#FFFFFF</color>
+    <color name="bg_yellow">#FFFDD0</color>
+    <color name="bg_beige">#F5F5DC</color>
+    <color name="bg_pink">#FFE4E1</color>
+    <color name="bg_lavender">#E6E6FA</color>
+    <color name="bg_blue">#E0F7FA</color>
+    <color name="bg_green">#E8F5E9</color>
+</resources>

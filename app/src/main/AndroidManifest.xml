@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2007 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.android.notepad" >
+
+    <!-- 添加存储权限（Android 6.0+需运行时申请） -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:icon="@drawable/app_notes"
+        android:label="@string/app_name"
+        android:allowBackup="true"
+        android:supportsRtl="true">
+
+        <!-- 修正ContentProvider的authorities，与NotePad.AUTHORITY保持一致 -->
+        <provider
+            android:name=".NotePadProvider"
+        android:authorities="com.example.android.notepad.NotePadProvider"
+        android:exported="true">
+        <grant-uri-permission android:pathPattern=".*" />
+    </provider>
+
+    <!-- NotesList Activity -->
+    <activity
+        android:name=".NotesList"
+    android:label="@string/title_notes_list">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+    <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <action android:name="android.intent.action.EDIT" />
+        <action android:name="android.intent.action.PICK" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="vnd.android.cursor.dir/vnd.google.note" />
+    </intent-filter>
+    <intent-filter>
+        <action android:name="android.intent.action.GET_CONTENT" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="vnd.android.cursor.item/vnd.google.note" />
+    </intent-filter>
+</activity>
+
+    <!-- NoteEditor Activity -->
+<activity
+android:name=".NoteEditor"
+    android:theme="@android:style/Theme.Holo.Light"
+    android:screenOrientation="sensor"
+    android:configChanges="keyboardHidden|orientation">
+    <!-- 编辑单个笔记的Filter -->
+<intent-filter android:label="@string/resolve_edit">
+<action android:name="android.intent.action.VIEW" />
+<action android:name="android.intent.action.EDIT" />
+<action android:name="com.android.notepad.action.EDIT_NOTE" />
+<category android:name="android.intent.category.DEFAULT" />
+<data android:mimeType="vnd.android.cursor.item/vnd.google.note" />
+</intent-filter>
+    <!-- 新增/粘贴笔记的Filter，修正mimeType为dir类型（对应目录级操作） -->
+<intent-filter>
+<action android:name="android.intent.action.INSERT" />
+<action android:name="android.intent.action.PASTE" />
+<category android:name="android.intent.category.DEFAULT" />
+<data android:mimeType="vnd.android.cursor.dir/vnd.google.note" />
+</intent-filter>
+    </activity>
+
+    <!-- TitleEditor Activity -->
+<activity
+android:name=".TitleEditor"
+    android:label="@string/title_edit_title"
+    android:icon="@drawable/ic_menu_edit"
+    android:theme="@android:style/Theme.Holo.Dialog"
+    android:windowSoftInputMode="stateVisible">
+<intent-filter android:label="@string/resolve_title">
+<action android:name="com.android.notepad.action.EDIT_TITLE" />
+<category android:name="android.intent.category.DEFAULT" />
+<category android:name="android.intent.category.ALTERNATIVE" />
+<category android:name="android.intent.category.SELECTED_ALTERNATIVE" />
+<data android:mimeType="vnd.android.cursor.item/vnd.google.note" />
+</intent-filter>
+    </activity>
+
+    <!-- NotesLiveFolder Activity -->
+<activity
+android:name=".NotesLiveFolder"
+    android:label="@string/live_folder_name"
+    android:icon="@drawable/live_folder_notes">
+<intent-filter>
+<action android:name="android.intent.action.CREATE_LIVE_FOLDER" />
+<category android:name="android.intent.category.DEFAULT" />
+</intent-filter>
+    </activity>
+
+    </application>
+
+    </manifest>

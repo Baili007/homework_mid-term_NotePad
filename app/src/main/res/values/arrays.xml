@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 背景色名称（与colors.xml顺序对应） -->
+    <string-array name="bg_color_names">
+        <item>white</item>
+        <item>yellow</item>
+        <item>beige</item>
+        <item>pink</item>
+        <item>lavender</item>
+        <item>blue</item>
+        <item>green</item>
+    </string-array>
+</resources>
